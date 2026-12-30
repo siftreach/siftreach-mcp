@@ -1,0 +1,10 @@
+{
+  "name": "siftreach",
+  "version": "1.0.0",
+  "description": "Connect Gemini CLI to SiftReach over OAuth 2.1 Remote MCP to check waiting replies, 7-day nudges, ICP, Notebook rules, and stage cold outreach drafts without auto-sending.",
+  "mcpServers": {
+    "siftreach": {
+      "httpUrl": "https://app.siftreach.com/api/mcp"
+    }
+  }
+}

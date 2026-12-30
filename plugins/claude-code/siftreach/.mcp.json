@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "siftreach": {
+      "type": "http",
+      "url": "https://app.siftreach.com/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "siftreach",
+  "version": "1.0.0",
+  "description": "Research prospects, review waiting replies, and stage anti-spam cold outreach drafts in SiftReach without ever auto-sending.",
+  "author": {
+    "name": "SiftReach",
+    "email": "hello@siftreach.com",
+    "url": "https://siftreach.com"
+  },
+  "homepage": "https://siftreach.com/mcp/chatgpt/",
+  "repository": "https://github.com/siftreach/siftreach-mcp",
+  "license": "MIT-0",
+  "keywords": [
+    "siftreach",
+    "cold-outreach",
+    "lead-research",
+    "prospecting",
+    "sales-outreach",
+    "anti-spam",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "SiftReach",
+    "shortDescription": "Stage anti-spam cold outreach",
+    "longDescription": "Connect SiftReach to inspect your outreach projects, ICP, segments, templates, Notebook writing rules, and waiting prospect replies, then import researched prospects and stage personalized drafts for human review. SiftReach MCP is strictly stage-only: it never sends live emails automatically and never hard-deletes workspace data.",
+    "developerName": "SiftReach",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://siftreach.com/mcp/chatgpt/",
+    "supportURL": "https://siftreach.com/contact/",
+    "privacyPolicyURL": "https://siftreach.com/privacy/",
+    "termsOfServiceURL": "https://siftreach.com/terms/",
+    "defaultPrompt": [
+      "Check my waiting replies and due 7-day follow-up nudges.",
+      "Load my project ICP and Notebook rules, then stage a draft for my top ready lead.",
+      "Summarize my 7-day outreach performance and active Notebook rules."
+    ],
+    "brandColor": "#162320",
+    "composerIcon": "./assets/icon-512.png",
+    "logo": "./assets/icon-512.png"
+  },
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "siftreach",
+  "displayName": "SiftReach",
+  "version": "1.0.0",
+  "description": "Connect Claude Code to SiftReach over OAuth 2.1 Remote Streamable HTTP MCP. Stage prospects, drafts, segments, templates, and Notebook rules with zero automatic email sending.",
+  "author": {
+    "name": "SiftReach",
+    "url": "https://siftreach.com"
+  },
+  "homepage": "https://siftreach.com/mcp/",
+  "repository": "https://github.com/siftreach/siftreach-mcp",
+  "license": "MIT-0",
+  "keywords": [
+    "siftreach",
+    "mcp",
+    "cold-outreach",
+    "lead-research",
+    "prospecting",
+    "claude-code"
+  ]
+}

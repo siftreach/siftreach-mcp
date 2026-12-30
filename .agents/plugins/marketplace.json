@@ -1,0 +1,16 @@
+{
+  "name": "siftreach",
+  "description": "Official Codex plugin marketplace for SiftReach stage-only cold outreach over Remote MCP.",
+  "owner": {
+    "name": "SiftReach",
+    "url": "https://siftreach.com"
+  },
+  "plugins": [
+    {
+      "name": "siftreach",
+      "version": "1.0.0",
+      "source": "./plugins/codex/siftreach",
+      "description": "Connect Codex to SiftReach over OAuth 2.1 Remote MCP to review waiting replies, follow-ups, ICP, Notebook rules, and stage drafts without auto-sending."
+    }
+  ]
+}

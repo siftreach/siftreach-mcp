@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "siftreach",
+  "description": "Official Claude Code marketplace for SiftReach stage-only cold outreach and lead research over Remote MCP.",
+  "owner": {
+    "name": "SiftReach",
+    "url": "https://siftreach.com"
+  },
+  "plugins": [
+    {
+      "name": "siftreach",
+      "displayName": "SiftReach",
+      "description": "Stage-only anti-spam cold outreach for AI agents. Inspect replies, 7-day nudges, ICP, segments, templates, and Notebook rules, and stage researched prospects and drafts without auto-sending.",
+      "version": "1.0.0",
+      "author": {
+        "name": "SiftReach",
+        "url": "https://siftreach.com"
+      },
+      "homepage": "https://siftreach.com/mcp/",
+      "repository": "https://github.com/siftreach/siftreach-mcp",
+      "license": "MIT-0",
+      "keywords": [
+        "siftreach",
+        "mcp",
+        "remote-mcp",
+        "cold-outreach",
+        "cold-email",
+        "lead-research",
+        "prospecting",
+        "anti-spam"
+      ],
+      "source": "./plugins/claude-code/siftreach",
+      "category": "productivity",
+      "tags": [
+        "mcp",
+        "outreach",
+        "lead-research",
+        "sales",
+        "productivity",
+        "anti-spam"
+      ]
+    }
+  ]
+}
