@@ -19,7 +19,7 @@ jobs:
     permissions:
       contents: read
     env:
-      CLAWHUB_CLI_VERSION: "0.23.1"
+      CLAWHUB_CLI_VERSION: "0.28.3"
       SKILL_PATH: clawhub/siftreach
 
     steps:
@@ -57,7 +57,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npx -y "clawhub@$CLAWHUB_CLI_VERSION" skill publish "$SKILL_PATH" \
+          npx -y "clawhub@$CLAWHUB_CLI_VERSION" skill publish "$PWD/$SKILL_PATH" \
             --owner siftreach \
             --slug siftreach \
             --name "SiftReach" \
@@ -89,7 +89,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npx -y "clawhub@$CLAWHUB_CLI_VERSION" skill publish "$SKILL_PATH" \
+          npx -y "clawhub@$CLAWHUB_CLI_VERSION" skill publish "$PWD/$SKILL_PATH" \
             --owner siftreach \
             --slug siftreach \
             --name "SiftReach" \
