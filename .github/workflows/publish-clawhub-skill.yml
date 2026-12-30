@@ -1,0 +1,131 @@
+name: Publish SiftReach Skill to ClawHub
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate the exact ClawHub release without publishing"
+        required: true
+        default: true
+        type: boolean
+
+concurrency:
+  group: publish-clawhub-siftreach
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      CLAWHUB_CLI_VERSION: "0.23.1"
+      SKILL_PATH: clawhub/siftreach
+
+    steps:
+      - name: Checkout exact release commit
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Resolve and validate release identity
+        id: release
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ "$GITHUB_REPOSITORY" != "siftreach/siftreach-mcp" ]]; then
+            echo "ClawHub releases must run from siftreach/siftreach-mcp, not $GITHUB_REPOSITORY." >&2
+            exit 1
+          fi
+
+          SKILL_VERSION="$(awk '/^version:[[:space:]]*/ { print $2; exit }' "$SKILL_PATH/SKILL.md")"
+          if [[ ! "$SKILL_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "SKILL.md must declare an explicit semantic version; found '$SKILL_VERSION'." >&2
+            exit 1
+          fi
+
+          git cat-file -e "$GITHUB_SHA:$SKILL_PATH/SKILL.md"
+          echo "version=$SKILL_VERSION" >> "$GITHUB_OUTPUT"
+          echo "Publishing @siftreach/siftreach@$SKILL_VERSION from $GITHUB_REPOSITORY@$GITHUB_SHA ($SKILL_PATH)."
+
+      - name: Dry-run canonical ClawHub release
+        if: ${{ inputs.dry_run == true }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx -y "clawhub@$CLAWHUB_CLI_VERSION" skill publish "$SKILL_PATH" \
+            --owner siftreach \
+            --slug siftreach \
+            --name "SiftReach" \
+            --version "${{ steps.release.outputs.version }}" \
+            --source-repo "$GITHUB_REPOSITORY" \
+            --source-commit "$GITHUB_SHA" \
+            --source-ref "$GITHUB_REF" \
+            --source-path "$SKILL_PATH" \
+            --dry-run \
+            --json
+
+      - name: Configure ClawHub authentication
+        if: ${{ inputs.dry_run == false }}
+        shell: bash
+        env:
+          CLAWHUB_TOKEN: ${{ secrets.CLAWHUB_TOKEN }}
+          CLAWHUB_CONFIG_PATH: ${{ runner.temp }}/clawhub-config.json
+        run: |
+          set -euo pipefail
+          if [[ -z "$CLAWHUB_TOKEN" ]]; then
+            echo "The CLAWHUB_TOKEN repository secret is required for a real release." >&2
+            exit 1
+          fi
+          node -e 'const fs = require("node:fs"); fs.writeFileSync(process.env.CLAWHUB_CONFIG_PATH, JSON.stringify({ registry: "https://clawhub.ai", token: process.env.CLAWHUB_TOKEN }) + "\n", { mode: 0o600 });'
+          echo "CLAWHUB_CONFIG_PATH=$CLAWHUB_CONFIG_PATH" >> "$GITHUB_ENV"
+
+      - name: Publish canonical ClawHub release
+        if: ${{ inputs.dry_run == false }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx -y "clawhub@$CLAWHUB_CLI_VERSION" skill publish "$SKILL_PATH" \
+            --owner siftreach \
+            --slug siftreach \
+            --name "SiftReach" \
+            --version "${{ steps.release.outputs.version }}" \
+            --source-repo "$GITHUB_REPOSITORY" \
+            --source-commit "$GITHUB_SHA" \
+            --source-ref "$GITHUB_REF" \
+            --source-path "$SKILL_PATH" \
+            --json
+
+      - name: Verify canonical publisher identity
+        if: ${{ inputs.dry_run == false }}
+        shell: bash
+        env:
+          EXPECTED_VERSION: ${{ steps.release.outputs.version }}
+          VERIFY_PATH: ${{ runner.temp }}/clawhub-verify.json
+        run: |
+          set -euo pipefail
+          npx -y "clawhub@$CLAWHUB_CLI_VERSION" skill verify @siftreach/siftreach \
+            --version "$EXPECTED_VERSION" > "$VERIFY_PATH" || true
+
+          node -e '
+            const fs = require("node:fs");
+            const crypto = require("node:crypto");
+            const result = JSON.parse(fs.readFileSync(process.env.VERIFY_PATH, "utf8"));
+            const expectedHash = crypto.createHash("sha256").update(fs.readFileSync(process.env.SKILL_PATH + "/SKILL.md")).digest("hex");
+            const valid = result.security?.passed === true
+              && (result.reasons ?? []).every(reason => reason === "card.missing")
+              && result.artifact?.files?.some(file => file.path === "SKILL.md" && file.sha256 === expectedHash)
+              && result.publisherHandle === "siftreach"
+              && result.slug === "siftreach"
+              && result.version === process.env.EXPECTED_VERSION;
+            process.exit(valid ? 0 : 1);
+          '
+
+      - name: Remove temporary ClawHub credentials
+        if: ${{ always() && inputs.dry_run == false }}
+        shell: bash
+        run: rm -f "${CLAWHUB_CONFIG_PATH:-${RUNNER_TEMP}/clawhub-config.json}"

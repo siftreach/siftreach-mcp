@@ -9,6 +9,7 @@ SiftReach is a calm, anti-spam lead research and cold outreach workspace. Connec
 - **Authentication:** OAuth 2.1 with PKCE `S256` & Dynamic Client Registration, or scoped Bearer API keys (`oak_live_...`)
 - **Documentation & Trust Page:** https://siftreach.com/mcp/
 - **ChatGPT & Codex Guide:** https://siftreach.com/mcp/chatgpt/
+- **Standalone Gemini CLI Extension Repo:** https://github.com/siftreach/siftreach-gemini
 - **OpenAPI 3.1 Spec:** https://app.siftreach.com/api/v1/openapi.json
 
 ## Quick Install Matrix
@@ -39,7 +40,7 @@ claude mcp add --transport http siftreach https://app.siftreach.com/api/mcp
 #### Gemini CLI Extension
 
 ```bash
-gemini extensions install https://github.com/siftreach/siftreach-mcp
+gemini extensions install https://github.com/siftreach/siftreach-gemini
 ```
 
 Or add directly via CLI:
@@ -71,7 +72,7 @@ codex mcp add siftreach --url https://app.siftreach.com/api/mcp
 #### OpenClaw / ClawHub Skill
 
 ```bash
-clawhub install siftreach
+clawhub install @siftreach/siftreach
 ```
 
 ## Stage-Only Safety Guarantees
