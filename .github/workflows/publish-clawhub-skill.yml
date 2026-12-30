@@ -62,6 +62,7 @@ jobs:
             --slug siftreach \
             --name "SiftReach" \
             --version "${{ steps.release.outputs.version }}" \
+            --topics "cold-email,cold-outreach,lead-generation,sales-outreach,b2b-prospecting" \
             --source-repo "$GITHUB_REPOSITORY" \
             --source-commit "$GITHUB_SHA" \
             --source-ref "$GITHUB_REF" \
@@ -94,6 +95,7 @@ jobs:
             --slug siftreach \
             --name "SiftReach" \
             --version "${{ steps.release.outputs.version }}" \
+            --topics "cold-email,cold-outreach,lead-generation,sales-outreach,b2b-prospecting" \
             --source-repo "$GITHUB_REPOSITORY" \
             --source-commit "$GITHUB_SHA" \
             --source-ref "$GITHUB_REF" \

@@ -1,14 +1,14 @@
 ---
 name: siftreach
-version: 1.0.0
+version: 1.0.1
 license: MIT-0
 description: >-
-  Human-reviewed lead research and anti-spam cold outreach with SiftReach.
-  Use when checking waiting prospect replies, 7-day follow-up nudges, project
-  ICP, audience segments, templates, Notebook writing rules, importing
-  researched prospects, or staging personalized outreach drafts for review via
-  Remote Streamable HTTP MCP or the SiftReach REST API. Strictly stage-only:
-  never auto-sends emails and never hard-deletes data.
+  Cold email, B2B lead generation, and anti-spam sales outreach with SiftReach.
+  Use it for lead research, B2B prospecting, email outreach, follow-up emails,
+  reply tracking, LinkedIn and creator outreach, ICP segments, and Notebook
+  writing rules via Remote MCP or REST API. Strictly stage-only: imports
+  researched prospects and stages personalized cold email and reply drafts for
+  human review without auto-sending.
 metadata:
   openclaw:
     primaryEnv: SIFTREACH_API_KEY
