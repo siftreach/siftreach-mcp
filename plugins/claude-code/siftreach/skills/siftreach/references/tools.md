@@ -22,7 +22,7 @@ All 9 read tools have `readOnlyHint: true`, `destructiveHint: false`, `idempoten
 
 All staging tools have `readOnlyHint: false`, `destructiveHint: false`, `openWorldHint: false`:
 
-- `upsert_leads` (`write:leads`): Import or update 1 to 50 researched prospects (with optional inline `draftSubject`, `draftBody`, and `templateId`) in one call, with automatic deduplication, `do_not_contact` protection, live quality benchmarks, and `reviewUrl` handoffs.
+- `upsert_leads` (`write:leads`): Import or update 1 to 50 researched or trigger-signal prospects (with optional `whyNowSignal`, `whyNowSourceUrl`, and inline `draftSubject`, `draftBody`, and `templateId`) in one call, with automatic deduplication, `do_not_contact` protection, live quality benchmarks, and `reviewUrl` handoffs.
 - `stage_lead_draft` (`write:drafts`): Stage 1 to 50 `initial` or `thread` drafts for human review (pass `drafts: [...]` for batch mode or top-level `leadId` + `body` for single mode) with live cold-email or DM benchmark checks.
 - `update_or_archive_lead` (`write:leads`): Update or archive 1 to 50 leads (contact info, fit score, segment, or status/archive reason) in one call via `updates: [...]` or single-lead `leadId` + `patch`.
 - `mark_direct_outreach_done` (`write:leads`): Record 1 to 50 manual direct contact-form, LinkedIn, social, or WhatsApp messages sent outside SiftReach (`items: [...]` or single mode).
