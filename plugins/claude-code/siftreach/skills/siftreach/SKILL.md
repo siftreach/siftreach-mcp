@@ -22,10 +22,15 @@ Use SiftReach when the user wants to review outreach performance, inspect waitin
 
 Check `recommendedActions`, `outreachSummary.waitingRepliesCount`, `outreachSummary.modeCounts.nudge`, and `outreachSummary.modeCounts.new_angle` from `get_project_context` in this order:
 
-1. **Waiting Replies (`list_mail_threads` with `waitingOnly: true`):** Inspect full thread history via `get_lead_details`, then stage a concise reply with `stage_lead_draft` (`kind: "thread"`).
-2. **7d+ Same-Thread Nudges (`list_outreach_queue` with `mode: "nudge"`):** Surface due nudges ahead of fresh cold outreach and stage gentle, non-pushy follow-ups.
-3. **Top-Fit Fresh & Direct Prospects (`list_outreach_queue` with `mode: "fresh"` or `"direct"`):** Import researched prospects with `upsert_leads` or stage initial drafts with `stage_lead_draft` (`kind: "initial"`). Always assign the closest active `segmentId` and `templateId` from `get_project_context`, include verified factual hooks, and fix any failing quality benchmark checks or `setupReminders`.
+1. **Waiting Replies (`list_mail_threads` with `waitingOnly: true`):** Inspect full thread history via `get_lead_details`, then stage concise replies in one batched `stage_lead_draft` call (`drafts: [...]`, `kind: "thread"`).
+2. **7d+ Same-Thread Nudges (`list_outreach_queue` with `mode: "nudge"`):** Surface due nudges ahead of fresh cold outreach and batch gentle, non-pushy follow-ups in one `stage_lead_draft` call (`drafts: [...]`).
+3. **Top-Fit Fresh & Direct Prospects (`list_outreach_queue` with `mode: "fresh"` or `"direct"`):** Import researched prospects **with inline `draftSubject`, `draftBody`, and `templateId` in one `upsert_leads` call** (1-50 leads), or batch drafts for existing leads via `stage_lead_draft` (`drafts: [...]`). Always assign the closest active `segmentId` and `templateId` from `get_project_context`, include verified factual hooks, and pre-check quality rules (40-85 words for email / 18-75 for DM, short lowercase or sentence-case subject <=7 words, no appended signature or opt-out footer) before calling so you minimize extra write rounds.
 4. **Selective 45d+ New Angles (`list_outreach_queue` with `mode: "new_angle"`):** Mention as an optional secondary play for high-fit (8+) nudged leads. Always read prior thread messages so a new angle never repeats an earlier subject or pitch.
+
+## Batching & Minimal Approval Prompts
+
+- Whenever staging, updating, archiving, logging notes, or saving rules for 2+ items, **always pass the batch array in a single tool call** (`upsert_leads` with inline drafts, `stage_lead_draft` with `drafts: [...]`, `update_or_archive_lead` with `updates: [...]`, `log_lead_note` with `notes: [...]`, `mark_direct_outreach_done` with `items: [...]`, `save_notebook_rule` with `rules: [...]`) instead of looping single-item write calls.
+- Pre-check every active Notebook rule and quality benchmark before calling a write tool so you don't trigger a second round of approval prompts for benchmark fixes.
 
 ## Safety & Stage-Only Guarantees
 

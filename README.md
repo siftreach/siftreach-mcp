@@ -84,6 +84,7 @@ clawhub install @siftreach/siftreach
 
 ## Security & Support
 
+- Security & EU Hosting Architecture: https://siftreach.com/security/
 - Support: https://siftreach.com/contact/
 - Privacy Policy: https://siftreach.com/privacy/
 - Terms of Service: https://siftreach.com/terms/

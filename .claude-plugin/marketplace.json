@@ -11,7 +11,7 @@
       "name": "siftreach",
       "displayName": "SiftReach",
       "description": "Stage-only anti-spam cold outreach for AI agents. Inspect replies, 7-day nudges, ICP, segments, templates, and Notebook rules, and stage researched prospects and drafts without auto-sending.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "SiftReach",
         "url": "https://siftreach.com"

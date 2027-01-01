@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "siftreach",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./plugins/codex/siftreach",
       "description": "Connect Codex to SiftReach over OAuth 2.1 Remote MCP to review waiting replies, follow-ups, ICP, Notebook rules, and stage drafts without auto-sending."
     }

@@ -22,11 +22,11 @@ All 9 read tools have `readOnlyHint: true`, `destructiveHint: false`, `idempoten
 
 All staging tools have `readOnlyHint: false`, `destructiveHint: false`, `openWorldHint: false`:
 
-- `upsert_leads` (`write:leads`): Import or update 1 to 50 researched prospects with automatic deduplication, `do_not_contact` protection, live quality benchmarks, and `reviewUrl` handoffs.
-- `stage_lead_draft` (`write:drafts`): Stage an `initial` or `thread` draft for human review with live cold-email or DM benchmark checks.
-- `update_or_archive_lead` (`write:leads`): Update lead contact info, fit score, segment, or status (including archiving with a reason).
-- `mark_direct_outreach_done` (`write:leads`): Record a manual direct contact-form, LinkedIn, social, or WhatsApp message that the user sent outside SiftReach.
-- `log_lead_note` (`write:leads`): Record a manual outreach observation or follow-up note on a lead.
+- `upsert_leads` (`write:leads`): Import or update 1 to 50 researched prospects (with optional inline `draftSubject`, `draftBody`, and `templateId`) in one call, with automatic deduplication, `do_not_contact` protection, live quality benchmarks, and `reviewUrl` handoffs.
+- `stage_lead_draft` (`write:drafts`): Stage 1 to 50 `initial` or `thread` drafts for human review (pass `drafts: [...]` for batch mode or top-level `leadId` + `body` for single mode) with live cold-email or DM benchmark checks.
+- `update_or_archive_lead` (`write:leads`): Update or archive 1 to 50 leads (contact info, fit score, segment, or status/archive reason) in one call via `updates: [...]` or single-lead `leadId` + `patch`.
+- `mark_direct_outreach_done` (`write:leads`): Record 1 to 50 manual direct contact-form, LinkedIn, social, or WhatsApp messages sent outside SiftReach (`items: [...]` or single mode).
+- `log_lead_note` (`write:leads`): Record 1 to 50 manual outreach observations or follow-up notes (`notes: [...]` or single mode).
 
 ## Workspace & Notebook Tools (`write:workspace`)
 
@@ -35,4 +35,4 @@ All workspace tools have `readOnlyHint: false`, `destructiveHint: false`, `openW
 - `update_project_settings`: Update ICP targeting, product summary, regions, exclusions, offer/proof, or outreach goal.
 - `create_segment` / `update_segment`: Create, edit, or pause (`isActive: false`) audience segments.
 - `create_template` / `update_template`: Create, edit, or pause outreach templates with live benchmark scoring (protects user-edited and sent templates unless `confirmOverwrite: true` after explicit confirmation).
-- `save_notebook_rule` / `update_notebook_rule`: Save, edit, approve, or retire Notebook rules (which strictly override templates).
+- `save_notebook_rule` / `update_notebook_rule`: Save (1 to 25 rules in one call via `rules: [...]` or single `rule`), edit, approve, or retire Notebook rules (which strictly override templates).
